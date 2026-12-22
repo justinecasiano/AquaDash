@@ -6,6 +6,10 @@
 
 AquaDash lets subdivision households order 5-gallon water refills for a delivery time slot, lets the delivery rider view orders for the current/next slot and mark them as delivered, and lets the station owner monitor how full each time slot is.
 
+## Architecture & Order Flow
+
+![AquaDash AWS Order & Delivery Flow](./docs/architecture-flow.gif)
+
 ## Constraints Enforced
 - **Max 15 orders per time slot:** Enforced atomically in DynamoDB via `TransactWriteItems` (`booked_count < 15`) with client-side `client_request_id` idempotency and transient `TransactionConflict` retry handling.
 - **Private home addresses:**
